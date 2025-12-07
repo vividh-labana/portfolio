@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vividh Labana | Software Developer</title>
+    
+    <!-- External Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-300 antialiased selection:bg-emerald-500 selection:text-white bg-grid">
+
+    <!-- Noise Overlay for texture -->
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-slate-800 nav-animate transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 text-xl font-bold text-white tracking-tight group">
+                <img src="vividh.png" alt="Vividh Labana" class="w-9 h-9 rounded-full object-cover border-2 border-emerald-500/50 profile-img">
+                <span class="group-hover:text-emerald-400 transition-colors">Vividh Labana</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-emerald-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full">About</a>
+                <a href="#experience" class="hover:text-emerald-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full">Experience</a>
+                <a href="#projects" class="hover:text-emerald-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full">Projects</a>
+                <a href="#skills" class="hover:text-emerald-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full">Skills</a>
+                <a href="#contact" class="hover:text-emerald-400 transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all hover:after:w-full">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white mobile-menu-btn">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu hidden md:hidden px-6 pb-4 space-y-3">
+            <a href="#about" class="block text-slate-300 hover:text-emerald-400 transition">About</a>
+            <a href="#experience" class="block text-slate-300 hover:text-emerald-400 transition">Experience</a>
+            <a href="#projects" class="block text-slate-300 hover:text-emerald-400 transition">Projects</a>
+            <a href="#skills" class="block text-slate-300 hover:text-emerald-400 transition">Skills</a>
+            <a href="#contact" class="block text-slate-300 hover:text-emerald-400 transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <!-- Animated Background Orbs -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-emerald-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-10 floating-orb parallax" data-speed="30"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-10 floating-orb-slow parallax" data-speed="20"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-5 floating-orb-delayed parallax" data-speed="15"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <!-- Badge -->
+            <div class="hero-badge inline-block px-4 py-2 mb-6 text-xs font-mono text-emerald-400 bg-emerald-400/10 rounded-full border border-emerald-400/20 backdrop-blur-sm">
+                <span class="inline-block w-2 h-2 bg-emerald-400 rounded-full mr-2 animate-pulse"></span>
+                Open to Opportunities
+            </div>
+            
+            <!-- Main Title with Typing Effect -->
+            <h1 class="hero-title text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
+                Hi, I'm <span class="gradient-text">Vividh</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <h2 class="hero-subtitle text-2xl md:text-3xl font-semibold text-slate-400 mb-6">
+                Building <span class="text-white typing-effect" data-text="Full-Stack Web Applications" data-speed="80"></span>
+            </h2>
+            
+            <!-- Description -->
+            <p class="hero-description text-lg md:text-xl text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+                B.Tech IT student at <strong class="text-white">VIT Vellore</strong>. Building AI-powered tools and full-stack applications. Expert in <strong class="text-white">React, Java, Python</strong> and competitive programming with <strong class="text-white">1000+ DSA problems</strong> solved.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="hero-buttons flex flex-col md:flex-row justify-center gap-4">
+                <a href="#contact" class="magnetic-btn btn-glow px-8 py-3 bg-emerald-500 text-slate-950 font-bold rounded-lg transition-all duration-300">
+                    <i class="fas fa-paper-plane mr-2"></i>Get in Touch
+                </a>
+                <a href="#projects" class="magnetic-btn px-8 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-emerald-500/50">
+                    <i class="fas fa-code mr-2"></i>View Projects
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="hero-stats grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 border-t border-slate-800 pt-8">
+                <div class="group cursor-pointer">
+                    <div class="stat-counter text-2xl font-bold text-white font-mono counter-number" data-target="1681">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider group-hover:text-emerald-400 transition">Codeforces Rating</div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="stat-counter text-2xl font-bold text-white font-mono counter-number" data-target="1000" data-suffix="+">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider group-hover:text-emerald-400 transition">DSA Problems</div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="stat-counter text-2xl font-bold text-white font-mono counter-number" data-target="8.4">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider group-hover:text-emerald-400 transition">CGPA @ VIT</div>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="stat-counter text-2xl font-bold text-white font-mono counter-number" data-target="21" data-suffix="k" data-prefix="AIR ">0</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-wider group-hover:text-emerald-400 transition">JEE Main 2023</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#experience" class="text-slate-500 hover:text-emerald-400 transition">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-slate-900/50 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="section-title animate-slide-left text-3xl font-bold text-white mb-12">
+                Experience
+            </h2>
+
+            <div class="space-y-8">
+                
+                <!-- Divisha Innovation -->
+                <div class="animate-slide-right glass-card card-hover rounded-xl p-6 group">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-mono rounded-full border border-emerald-500/30 whitespace-nowrap">
+                            2025
+                        </span>
+                        <span class="h-1 w-1 bg-slate-600 rounded-full hidden sm:block"></span>
+                        <span class="text-slate-500 text-xs">Internship</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition mb-1">
+                        Software Developer Intern
+                    </h3>
+                    <div class="text-emerald-500 font-medium mb-4 flex items-center gap-2">
+                        <i class="fas fa-building"></i>Divisha Innovation
+                    </div>
+                    <ul class="list-disc ml-5 space-y-3 text-slate-400 text-base leading-relaxed marker:text-emerald-500">
+                        <li>Designed and implemented a comprehensive <strong class="text-white">expense management system</strong> that allows employees to submit various types of expenses and enables managers to review and approve them efficiently.</li>
+                        <li>Created seamless and intuitive user interface, enhancing overall user experience resulting in <strong class="text-white">30% decrease</strong> in average task completion time.</li>
+                        <li>Received <strong class="text-emerald-400">full-time offer</strong> for excellent performance and contribution to the team.</li>
+                    </ul>
+                </div>
+
+                <!-- GDSC VIT -->
+                <div class="animate-slide-left glass-card card-hover rounded-xl p-6 group">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-mono rounded-full border border-blue-500/30 whitespace-nowrap">
+                            <i class="fas fa-circle text-[6px] mr-2 animate-pulse"></i>2024 → Present
+                        </span>
+                        <span class="h-1 w-1 bg-slate-600 rounded-full hidden sm:block"></span>
+                        <span class="text-slate-500 text-xs">Technical Committee</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition mb-1">
+                        Technical Committee Member
+                    </h3>
+                    <div class="text-emerald-500 font-medium mb-4 flex items-center gap-2">
+                        <i class="fab fa-google"></i>GDSC, VIT Vellore
+                    </div>
+                    <ul class="list-disc ml-5 space-y-3 text-slate-400 text-base leading-relaxed marker:text-emerald-500">
+                        <li>Designed and conducted engaging technical quizzes and riddles for <strong class="text-white">100+ first-year students</strong>, improving their understanding of core CS concepts.</li>
+                        <li>Mentored <strong class="text-white">15 first-year students</strong> through technical problem-solving sessions, with <strong class="text-white">60%</strong> reporting improved confidence in their programming skills.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative overflow-hidden">
+        <!-- Background Effects -->
+        <div class="absolute top-1/2 right-0 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[150px] opacity-10"></div>
+        <div class="absolute bottom-0 left-1/4 w-72 h-72 bg-emerald-500 rounded-full mix-blend-multiply filter blur-[120px] opacity-10"></div>
+        
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="section-title animate-slide-left text-3xl font-bold text-white mb-4">
+                Featured Projects
+            </h2>
+            <p class="text-slate-400 mb-12 max-w-2xl">Building full-stack applications that solve real problems with modern technologies.</p>
+
+            <!-- LogAI Project Card -->
+            <div class="animate-scale project-card glass-card rounded-2xl overflow-hidden border border-slate-700/50 hover:border-emerald-500/50 transition-all duration-500 mb-8">
+                <!-- Project Header -->
+                <div class="bg-gradient-to-r from-purple-900/50 via-slate-900/50 to-emerald-900/50 p-8 border-b border-slate-700/50">
+                    <div class="flex flex-wrap items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500 to-emerald-500 flex items-center justify-center">
+                            <i class="fas fa-brain text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">LogAI</h3>
+                            <p class="text-slate-400 text-sm">LLM-Powered Java Log Analyzer & Auto-Fix Engine</p>
+                        </div>
+                        <div class="ml-auto flex gap-2">
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-mono rounded-full border border-emerald-500/30">
+                                <i class="fas fa-circle text-[6px] mr-1 animate-pulse"></i>Live
+                            </span>
+                            <span class="px-3 py-1 bg-slate-700/50 text-slate-400 text-xs font-mono rounded-full border border-slate-600">
+                                2025
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tech Badges -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-orange-500/20 text-orange-400 text-xs font-medium rounded-md">Java</span>
+                        <span class="px-2.5 py-1 bg-green-500/20 text-green-400 text-xs font-medium rounded-md">Python</span>
+                        <span class="px-2.5 py-1 bg-blue-500/20 text-blue-400 text-xs font-medium rounded-md">React</span>
+                        <span class="px-2.5 py-1 bg-cyan-500/20 text-cyan-400 text-xs font-medium rounded-md">TypeScript</span>
+                        <span class="px-2.5 py-1 bg-purple-500/20 text-purple-400 text-xs font-medium rounded-md">Gemini AI</span>
+                        <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-medium rounded-md">Supabase</span>
+                    </div>
+                </div>
+                
+                <!-- Project Content -->
+                <div class="p-8">
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        AI-powered debugging assistant that automatically captures errors and generates context-aware code fixes, 
+                        <strong class="text-white">reducing developer debugging time from hours to minutes</strong>. Features 
+                        <strong class="text-white">zero code changes</strong> - just add dependency and configure logback.
+                    </p>
+                    
+                    <!-- Architecture Preview -->
+                    <div class="mb-8 p-4 bg-slate-900/80 rounded-xl border border-slate-700/50 font-mono text-xs overflow-x-auto">
+                        <div class="text-slate-500 mb-2">// System Architecture</div>
+                        <div class="text-slate-300 whitespace-pre">
+<span class="text-emerald-400">Java App</span> → <span class="text-orange-400">LogAI SDK</span> → <span class="text-cyan-400">Supabase</span> → <span class="text-purple-400">Python Backend</span> → <span class="text-pink-400">Gemini AI</span>
+    │                                    │
+    └──────────────────────────────────────┴──→ <span class="text-blue-400">React Dashboard</span></div>
+                    </div>
+                    
+                    <!-- Key Features -->
+                    <div class="grid md:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-magic text-emerald-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Zero Code Changes</h4>
+                                <p class="text-slate-400 text-xs">Just add dependency and configure logback with your App ID</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-robot text-purple-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">AI Root Cause Analysis</h4>
+                                <p class="text-slate-400 text-xs">Gemini LLM explains errors in plain English</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-layer-group text-blue-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Error Clustering</h4>
+                                <p class="text-slate-400 text-xs">Groups similar errors together for batch analysis</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-code-branch text-orange-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Multi-File Patches</h4>
+                                <p class="text-slate-400 text-xs">Generates unified diff patches across multiple files</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bolt text-cyan-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Async Batching</h4>
+                                <p class="text-slate-400 text-xs">Logs batched to minimize performance impact</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fab fa-github text-pink-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">GitHub Integration</h4>
+                                <p class="text-slate-400 text-xs">Fetches actual source code for accurate fixes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- SDK Modules -->
+                    <div class="mb-8 p-4 bg-slate-800/30 rounded-xl border border-slate-700/50">
+                        <h4 class="text-white font-semibold text-sm mb-3 flex items-center gap-2">
+                            <i class="fas fa-cubes text-emerald-400"></i> SDK Modules
+                        </h4>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-remote</span>
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-core</span>
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-llm</span>
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-cli</span>
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-report</span>
+                            <span class="px-2 py-1 bg-slate-700/50 text-slate-300 rounded">logai-sdk</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Component Links -->
+                    <div class="grid md:grid-cols-3 gap-3 mb-6">
+                        <a href="https://github.com/vividh-labana/logai-sdk" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-center gap-2 p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-700/50 hover:border-orange-500/50 transition group">
+                            <i class="fab fa-java text-orange-400 text-lg"></i>
+                            <div>
+                                <div class="text-white text-sm font-medium group-hover:text-orange-400 transition">SDK</div>
+                                <div class="text-slate-500 text-xs">Java • Maven</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com/vividh-labana/logai-backend" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-700/50 hover:border-green-500/50 transition group">
+                            <i class="fab fa-python text-green-400 text-lg"></i>
+                            <div>
+                                <div class="text-white text-sm font-medium group-hover:text-green-400 transition">Backend</div>
+                                <div class="text-slate-500 text-xs">Python • Gemini AI</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com/vividh-labana/logai-frontend" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-700/50 hover:border-blue-500/50 transition group">
+                            <i class="fab fa-react text-blue-400 text-lg"></i>
+                            <div>
+                                <div class="text-white text-sm font-medium group-hover:text-blue-400 transition">Frontend</div>
+                                <div class="text-slate-500 text-xs">React • TypeScript</div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://logai-frontend-app.vercel.app" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 text-slate-950 font-bold rounded-lg btn-glow transition-all duration-300">
+                            <i class="fas fa-external-link-alt"></i>
+                            Live Demo
+                        </a>
+                        <a href="https://logai-backend.onrender.com" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-cyan-500/50">
+                            <i class="fas fa-server"></i>
+                            Backend API
+                        </a>
+                        <a href="https://jitpack.io/#vividh-labana/logai-sdk" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-orange-500/50">
+                            <i class="fas fa-cube"></i>
+                            JitPack
+                        </a>
+                        <a href="https://github.com/vividh-labana/logai-sdk" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-emerald-500/50">
+                            <i class="fab fa-github"></i>
+                            View Source
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milky Dairy Project Card -->
+            <div class="animate-scale project-card glass-card rounded-2xl overflow-hidden border border-slate-700/50 hover:border-emerald-500/50 transition-all duration-500">
+                <!-- Project Header -->
+                <div class="bg-gradient-to-r from-blue-900/50 via-slate-900/50 to-cyan-900/50 p-8 border-b border-slate-700/50">
+                    <div class="flex flex-wrap items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                            <i class="fas fa-cow text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Milky Dairy</h3>
+                            <p class="text-slate-400 text-sm">Full-Stack Dairy Management System</p>
+                        </div>
+                        <div class="ml-auto flex gap-2">
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-mono rounded-full border border-emerald-500/30">
+                                <i class="fas fa-circle text-[6px] mr-1 animate-pulse"></i>Live
+                            </span>
+                            <span class="px-3 py-1 bg-slate-700/50 text-slate-400 text-xs font-mono rounded-full border border-slate-600">
+                                2024
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Tech Badges -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-blue-500/20 text-blue-400 text-xs font-medium rounded-md">React.js</span>
+                        <span class="px-2.5 py-1 bg-green-500/20 text-green-400 text-xs font-medium rounded-md">Node.js</span>
+                        <span class="px-2.5 py-1 bg-yellow-500/20 text-yellow-400 text-xs font-medium rounded-md">Express.js</span>
+                        <span class="px-2.5 py-1 bg-indigo-500/20 text-indigo-400 text-xs font-medium rounded-md">PostgreSQL</span>
+                        <span class="px-2.5 py-1 bg-purple-500/20 text-purple-400 text-xs font-medium rounded-md">Bootstrap</span>
+                    </div>
+                </div>
+                
+                <!-- Project Content -->
+                <div class="p-8">
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Full-stack web application for milk sellers and buyers with <strong class="text-white">automated payment calculation</strong> based on milk fat content every 10 days. 
+                        Digitized traditional paper-based record keeping used by villagers, enabling <strong class="text-white">real-time data tracking</strong> and 
+                        reducing manual errors by <strong class="text-white">90%</strong> while improving payment transparency.
+                    </p>
+                    
+                    <!-- Key Features -->
+                    <div class="grid md:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-calculator text-emerald-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Automated Payment Calculation</h4>
+                                <p class="text-slate-400 text-xs">Smart payment calculation based on milk fat content every 10 days</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-chart-line text-blue-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">90% Error Reduction</h4>
+                                <p class="text-slate-400 text-xs">Digitized paper-based records with real-time data tracking</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-lock text-purple-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Dual Login with RBAC</h4>
+                                <p class="text-slate-400 text-xs">Role-based access control with secure authentication for sellers & buyers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 bg-slate-800/50 rounded-lg">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-sync-alt text-cyan-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm mb-1">Real-Time Data Management</h4>
+                                <p class="text-slate-400 text-xs">Seamless user experience with live data updates and transparency</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Component Links -->
+                    <div class="grid md:grid-cols-2 gap-3 mb-6">
+                        <a href="https://github.com/vividh-labana/milky-dairy-frontend-app" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-center gap-2 p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-700/50 hover:border-blue-500/50 transition group">
+                            <i class="fab fa-react text-blue-400 text-lg"></i>
+                            <div>
+                                <div class="text-white text-sm font-medium group-hover:text-blue-400 transition">Frontend</div>
+                                <div class="text-slate-500 text-xs">React.js • Bootstrap</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com/vividh-labana/milky-dairy" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg border border-slate-700/50 hover:border-green-500/50 transition group">
+                            <i class="fab fa-node-js text-green-400 text-lg"></i>
+                            <div>
+                                <div class="text-white text-sm font-medium group-hover:text-green-400 transition">Backend</div>
+                                <div class="text-slate-500 text-xs">Node.js • Express • PostgreSQL</div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://milky-dairy-frontend-app.vercel.app" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-emerald-500 text-slate-950 font-bold rounded-lg btn-glow transition-all duration-300">
+                            <i class="fas fa-external-link-alt"></i>
+                            Live Demo
+                        </a>
+                        <a href="https://milky-dairy.onrender.com" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-cyan-500/50">
+                            <i class="fas fa-server"></i>
+                            Backend API
+                        </a>
+                        <a href="https://github.com/vividh-labana/milky-dairy-frontend-app" target="_blank" rel="noopener noreferrer"
+                           class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-slate-800 text-white font-semibold rounded-lg hover:bg-slate-700 transition-all duration-300 border border-slate-700 hover:border-emerald-500/50">
+                            <i class="fab fa-github"></i>
+                            View Source
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            
+            <div>
+                <h2 class="section-title animate-blur text-3xl font-bold text-white mb-8">
+                    Technical Arsenal
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="animate-on-scroll" style="transition-delay: 0.1s;">
+                        <h4 class="text-white font-bold mb-3 flex items-center"><i class="fas fa-code mr-2 text-emerald-500"></i> Languages</h4>
+                        <div class="stagger-children flex flex-wrap gap-2">
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">C</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">C++</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Java</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Python</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">JavaScript</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">TypeScript</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll" style="transition-delay: 0.15s;">
+                        <h4 class="text-white font-bold mb-3 flex items-center"><i class="fas fa-globe mr-2 text-emerald-500"></i> Web Technologies</h4>
+                        <div class="stagger-children flex flex-wrap gap-2">
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">React.js</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Node.js</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Express.js</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">HTML</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">CSS</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Bootstrap</span>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll" style="transition-delay: 0.2s;">
+                        <h4 class="text-white font-bold mb-3 flex items-center"><i class="fas fa-database mr-2 text-emerald-500"></i> Databases & Tools</h4>
+                        <div class="stagger-children flex flex-wrap gap-2">
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">PostgreSQL</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">MySQL</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Git</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">GitHub</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Docker</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">AWS</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Kubernetes</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Linux</span>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll" style="transition-delay: 0.25s;">
+                        <h4 class="text-white font-bold mb-3 flex items-center"><i class="fas fa-book mr-2 text-emerald-500"></i> Coursework</h4>
+                        <div class="stagger-children flex flex-wrap gap-2">
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Data Structures & Algorithms</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">OOP</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">DBMS</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Web Technologies</span>
+                            <span class="skill-badge px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded border border-slate-700 cursor-pointer">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title animate-blur text-3xl font-bold text-white mb-8">
+                    Achievements
+                </h2>
+                
+                <div class="grid gap-4">
+                    <div class="animate-scale p-6 glass-card card-hover rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-white">Expert @ Codeforces</h3>
+                            <i class="fas fa-code text-blue-400 text-xl"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">Highest rating of <strong class="text-white">1681</strong>. Ranked <strong class="text-white">960 Globally</strong> in Codeforces Global Round 29 (Div. 1 + Div. 2).</p>
+                        <a href="https://codeforces.com/profile/ragnargodlothbrok" target="_blank" rel="noopener noreferrer" class="text-emerald-400 text-sm mt-2 inline-flex items-center gap-1 hover:underline">
+                            <i class="fas fa-external-link-alt text-xs"></i> View Profile
+                        </a>
+                    </div>
+
+                    <div class="animate-scale p-6 glass-card card-hover rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-white">1000+ DSA Problems</h3>
+                            <i class="fas fa-trophy text-yellow-400 text-xl"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">Solved <strong class="text-white">1000+ DSA problems</strong> on various Online Judges including Codeforces, LeetCode, and more.</p>
+                    </div>
+
+                    <div class="animate-scale p-6 glass-card card-hover rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-white">JEE Main 2023</h3>
+                            <i class="fas fa-award text-emerald-400 text-xl"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">Secured <strong class="text-white">AIR 21k</strong> among 1 million+ candidates, showcasing strong analytical foundations.</p>
+                    </div>
+
+                    <div class="animate-scale p-6 glass-card card-hover rounded-xl">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-white">VIT Vellore</h3>
+                            <i class="fas fa-graduation-cap text-purple-400 text-xl"></i>
+                        </div>
+                        <p class="text-slate-400 text-sm">B.Tech in Information Technology with <strong class="text-white">8.4 CGPA</strong>. Expected graduation: 2027.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-slate-900 border-t border-slate-800 py-20 relative overflow-hidden">
+        <!-- Background Effect -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500 rounded-full filter blur-[200px] opacity-5"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="animate-zoom-bounce text-4xl md:text-5xl font-bold text-white mb-10">Let's Connect</h2>
+            
+            <!-- Email Button -->
+            <div class="animate-scale mb-12">
+                <a href="mailto:vividhlabana32@gmail.com" class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 bg-emerald-500 text-slate-950 font-bold rounded-lg btn-glow text-lg">
+                    <i class="fas fa-envelope"></i>
+                    vividhlabana32@gmail.com
+                </a>
+            </div>
+            
+            <!-- Phone -->
+            <div class="animate-scale mb-8">
+                <a href="tel:+919913715166" class="text-slate-400 hover:text-emerald-400 transition inline-flex items-center gap-2">
+                    <i class="fas fa-phone"></i>
+                    +91 9913715166
+                </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="animate-flip flex justify-center gap-8 mb-12">
+                <a href="mailto:vividhlabana32@gmail.com" class="social-icon text-4xl text-slate-400 hover:text-emerald-400 transition" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/vividh-labana-407108288/" target="_blank" rel="noopener noreferrer" class="social-icon text-4xl text-slate-400 hover:text-blue-500 transition" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/vividh-labana" target="_blank" rel="noopener noreferrer" class="social-icon text-4xl text-slate-400 hover:text-white transition" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://codeforces.com/profile/ragnargodlothbrok" target="_blank" rel="noopener noreferrer" class="social-icon text-4xl text-slate-400 hover:text-cyan-400 transition" title="Codeforces">
+                    <i class="fas fa-code"></i>
+                </a>
+            </div>
+            
+            <div class="animate-blur text-slate-600 text-sm">
+                <p>&copy; 2025 Vividh Labana</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
